@@ -147,7 +147,7 @@
       .beat h1{font-size:clamp(3.7rem,21vw,5.3rem)}.beat p{max-width:17rem}
       .landing{padding-top:9rem}.flavour-card{min-height:405px}.launch-form{display:grid;border-radius:23px}.launch-form input{min-height:48px}.launch-form button{width:100%}
     }
-    @media (max-width:759px){.header-cta,.meter-vessel{backdrop-filter:none}.blend-meter{filter:none}}
+    @media (max-width:759px){.film-scroll{height:1500svh}.header-cta,.meter-vessel{backdrop-filter:none}.blend-meter{filter:none}}
     @media (prefers-reduced-motion:reduce){
       html{scroll-behavior:auto}.film-scroll{height:100svh}.grain{animation:none}.beat:not(.hero),.blend-meter,.chapter-ui,.spark-canvas{display:none}.handoff{opacity:0!important}
       .loader,.loader-bar,.site-header{transition:none}
@@ -291,6 +291,7 @@
     const JUMP = new URLSearchParams(location.search).get('jump');
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = matchMedia('(pointer: coarse)').matches;
+    const mobileTimeline = coarse && matchMedia('(max-width: 759px)').matches;
     const lowMemory = Number(navigator.deviceMemory || 8) <= 4;
     if (JUMP !== null) history.scrollRestoration = 'manual';
     window.__ready = false;
@@ -422,7 +423,7 @@
       sctx.globalAlpha=1;
     }
     function tick(now){
-      progress=calculateProgress();targetFrame=progress*(frameCount-1);currentFrame=reduce?0:currentFrame+(targetFrame-currentFrame)*(coarse?.18:.14);
+      progress=calculateProgress();targetFrame=progress*(frameCount-1);currentFrame=reduce?0:currentFrame+(targetFrame-currentFrame)*(mobileTimeline?.11:(coarse?.18:.14));
       const idx=Math.round(currentFrame),biased=Math.round(currentFrame+clamp(targetFrame-currentFrame,-B_AHEAD/2,B_AHEAD/2));ensureBitmaps(biased);drawFrame(idx);updateUI(progress);
       if(progress<.995)sampleHeader(now);else{header.classList.add('on-light');chapterUI.style.setProperty('--header','var(--ink)')}
       drawSparks(now,progress);
