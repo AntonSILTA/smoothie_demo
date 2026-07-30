@@ -11,6 +11,10 @@ npm start
 
 Open `http://127.0.0.1:3000/`.
 
+## Vercel deployment
+
+The repository includes `vercel.json`. Vercel runs `npm run build` and publishes `dist/`, which contains the root `index.html` and the complete `public/` asset tree.
+
 ## Project structure
 
 - `index.html` contains the site, styles and scroll-film runtime.
@@ -21,4 +25,3 @@ Open `http://127.0.0.1:3000/`.
 - `scripts/` contains the local server, media processing and verification helpers.
 
 This is the desktop concept build. A dedicated mobile optimization pass is intentionally deferred.
-
